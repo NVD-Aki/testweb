@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MEN Shop - Quần Áo Nam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.5;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        .container {
+            width: 1200px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .red-text { color: #c90909; }
+        .bold { font-weight: bold; }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            background-color: #222;
+            color: #ccc;
+            padding: 8px 0;
+            font-size: 12px;
+        }
+        .top-bar .container { display: flex; justify-content: space-between; }
+        .top-bar-links a { margin-left: 15px; }
+        .top-bar-links a:hover { color: #fff; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        nav ul { display: flex; }
+        nav ul li { margin: 0 15px; position: relative; }
+        nav ul li a { font-weight: 600; text-transform: uppercase; font-size: 13px; }
+        nav ul li a:hover { color: #c90909; }
+        
+        /* Badge HOT */
+        .badge-hot {
+            background: #c90909;
+            color: white;
+            font-size: 9px;
+            padding: 1px 4px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .header-icons i { font-size: 18px; margin-left: 15px; cursor: pointer; }
+
+        /* --- MAIN LAYOUT --- */
+        .main-content { padding: 30px 0; }
+        .layout-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        /* --- LEFT COLUMN (PRODUCTS) --- */
+        .product-section { flex: 3; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .section-header h1 { font-size: 20px; text-transform: uppercase; }
+        .filters i { margin-left: 10px; color: #666; cursor: pointer; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 cột như ảnh */
+            gap: 20px;
+        }
+
+        .product-card {
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .product-card:hover .product-img { opacity: 0.9; }
+        
+        /* Vùng chứa ảnh để xử lý tỉ lệ */
+        .image-container {
+            width: 100%;
+            height: 350px;
+            background-color: #f4f4f4;
+            margin-bottom: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #333;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .thumb-nav { margin-bottom: 10px; }
+        .thumb-nav img { width: 40px; height: 50px; border: 1px solid #ddd; cursor: pointer; }
+
+        .product-name {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #555;
+            display: block;
+            height: 36px; /* Giới hạn chiều cao tên */
+            overflow: hidden;
+        }
+        .product-price { font-size: 14px; }
+        .price-new { color: #c90909; font-weight: bold; margin-right: 5px; }
+        .price-old { text-decoration: line-through; color: #999; font-size: 12px; }
+
+        /* --- RIGHT COLUMN (SIDEBAR) --- */
+        .sidebar { flex: 1; }
+        
+        /* Search Box */
+        .search-box { margin-bottom: 30px; }
+        .search-title { font-weight: bold; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; color: #444; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .search-input-wrap { position: relative; }
+        .search-input-wrap input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+        .search-input-wrap i {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Hot Products List */
+        .hot-product-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        .hot-product-img {
+            width: 70px;
+            height: 90px;
+            background: #f4f4f4;
+            object-fit: cover;
+        }
+        .hot-product-info h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .hot-product-info .price {
+            color: #c90909;
+            font-weight: bold;
+        }
+        .hot-product-info .price del {
+            color: #999;
+            font-weight: normal;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .layout-grid { flex-direction: column; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            nav ul { display: none; } /* Ẩn menu mobile cho đơn giản */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div><i class="fa fa-phone"></i> Hotline: 0868.444.644</div>
+            <div class="top-bar-links">
+                <a href="#">Cách chọn Size</a>
+                <a href="#">Chính sách khách vip</a>
+                <a href="#">Giới thiệu</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">4MEN<sup style="font-size: 12px">®</sup></a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#">Hàng Mới Về <span class="badge-hot">Hot</span></a></li>
+                    <li><a href="#">Bộ Sưu Tập</a></li>
+                    <li><a href="#">Áo Nam</a></li>
+                    <li><a href="#">Quần Nam</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                    <li><a href="#">Outlet Sale <span class="badge-hot">Hot</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <i class="fa fa-search"></i>
+                <i class="fa fa-shopping-cart"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container layout-grid">
+            
+            <main class="product-section">
+                <div class="section-header">
+                    <h1>QUẦN ÁO NAM</h1>
+                    <div class="filters">
+                        <span>Lọc danh mục <i class="fa fa-angle-down"></i></span>
+                        <i class="fa fa-th-large"></i>
+                        <i class="fa fa-list"></i>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <span class="discount-badge">-42%</span>
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/300x400/961d2d/ffffff?text=Ao+So+Mi+Do" alt="Áo sơ mi" class="product-img">
+                        </div>
+                        <div class="thumb-nav">
+                            <img src="https://via.placeholder.com/40x50/961d2d/ffffff" alt="thumb">
+                        </div>
+                        <a href="#" class="product-name">Áo Sơ Mi Trơn Tay Dài SM088 Màu Đỏ Đô</a>
+                        <div class="product-price">
+                            <span class="price-new">199,000 ₫</span>
+                            <span class="price-old">345,000 ₫</span>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <span class="discount-badge">-33%</span>
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/300x400/1c1c1c/ffffff?text=Quan+Tay+Slimfit" alt="Quần tây" class="product-img">
+                        </div>
+                        <div class="thumb-nav">
+                            <img src="https://via.placeholder.com/40x50/1c1c1c/ffffff" alt="thumb">
+                        </div>
+                        <a href="#" class="product-name">Quần Tây Trơn Form Slimfit QT071 Màu Đen</a>
+                        <div class="product-price">
+                            <span class="price-new">299,000 ₫</span>
+                            <span class="price-old">445,000 ₫</span>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <span class="discount-badge">-27%</span>
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/300x400/1c1c1c/ffffff?text=Quan+Tay+Sidetab" alt="Quần tây" class="product-img">
+                        </div>
+                        <div class="thumb-nav">
+                            <img src="https://via.placeholder.com/40x50/1c1c1c/ffffff" alt="thumb">
+                        </div>
+                        <a href="#" class="product-name">Quần Tây Sidetab Trơn Form Slimfit QT069 Màu Đen</a>
+                        <div class="product-price">
+                            <span class="price-new">349,000 ₫</span>
+                            <span class="price-old">475,000 ₫</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                         <span class="discount-badge">-49%</span>
+                         <div class="image-container">
+                             <img src="https://via.placeholder.com/300x400/222/fff" class="product-img">
+                         </div>
+                    </div>
+                     <div class="product-card">
+                         <div class="image-container">
+                             <img src="https://via.placeholder.com/300x400/222/fff" class="product-img">
+                         </div>
+                    </div>
+                     <div class="product-card">
+                         <div class="image-container">
+                             <img src="https://via.placeholder.com/300x400/222/fff" class="product-img">
+                         </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="search-box">
+                    <div class="search-title">TÌM KIẾM</div>
+                    <div class="search-title" style="border:none; font-size: 12px; color: #666; font-weight: normal; margin-bottom: 5px;">Sản phẩm tại 4MEN</div>
+                    <div class="search-input-wrap">
+                        <input type="text" placeholder="Từ khóa tìm kiếm...">
+                        <i class="fa fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="hot-products">
+                    <div class="search-title">SẢN PHẨM HOT</div>
+                    
+                    <div class="hot-product-item">
+                        <img src="https://via.placeholder.com/70x90/961d2d/fff" alt="hot" class="hot-product-img">
+                        <div class="hot-product-info">
+                            <h3>Áo Sơ Mi Trơn Tay Dài SM088 Màu Đỏ Đô</h3>
+                            <div class="price">199,000 ₫ <del>345,000</del></div>
+                        </div>
+                    </div>
+
+                    <div class="hot-product-item">
+                        <img src="https://via.placeholder.com/70x90/1c2a44/fff" alt="hot" class="hot-product-img">
+                        <div class="hot-product-info">
+                            <h3>Áo Vest Trang Trí Túi Mổ 2 Cơi Form Slimfit AV034</h3>
+                            <div class="price">499,000 ₫ <del>985,000</del></div>
+                        </div>
+                    </div>
+
+                    <div class="hot-product-item">
+                        <img src="https://via.placeholder.com/70x90/000/fff" alt="hot" class="hot-product-img">
+                        <div class="hot-product-info">
+                            <h3>Áo Vest Trơn Form Slimfit AV031 Màu Đen</h3>
+                            <div class="price">1,093,000 ₫ <del>1,150,000</del></div>
+                        </div>
+                    </div>
+
+                    <div class="hot-product-item">
+                        <img src="https://via.placeholder.com/70x90/442222/fff" alt="hot" class="hot-product-img">
+                        <div class="hot-product-info">
+                            <h3>Áo Polo Cá Sấu Thêu Chữ Ký Form Regular PO087</h3>
+                            <div class="price">149,000 ₫ <del>315,000</del></div>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <div style="position: fixed; bottom: 20px; right: 20px;">
+        <i class="fa fa-user-circle" style="font-size: 40px; color: black; background: white; border-radius: 50%;"></i>
+    </div>
+
+</body>
+</html>
